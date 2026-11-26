@@ -1,0 +1,14 @@
+{
+    "samples": 1000,
+    "accuracy": 0.001,
+    "top5_accuracy": 0.006,
+    "macro_precision": 2.547121752419766e-07,
+    "macro_recall": 0.00025471217524197657,
+    "macro_f1": 5.089154350489042e-07,
+    "weighted_precision": 1e-06,
+    "weighted_recall": 0.001,
+    "weighted_f1": 1.998001998001998e-06,
+    "inference_time_seconds": 1.1372203649989387,
+    "average_inference_time_ms": 1.1372203649989387,
+    "images_per_second": 879.3370491575159
+}

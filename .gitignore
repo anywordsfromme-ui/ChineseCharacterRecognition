@@ -1,0 +1,79 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+build/
+dist/
+
+# ==============================
+# IDE and OS
+# ==============================
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ==============================
+# Environment and secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==============================
+# Datasets
+# ==============================
+
+# Raw CASIA GNT dataset
+datasets/raw/*
+!datasets/raw/README.md
+!datasets/raw/.gitkeep
+
+# Backup indexes
+datasets/processed/index_backups/
+
+# ==============================
+# Model checkpoints
+# ==============================
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# ==============================
+# Training logs
+# ==============================
+*.log
+
+# ==============================
+# Large generated files
+# ==============================
+results/metrics/*confusion_matrix.npy
+
+# Temporary debug results
+results/debug_preprocessed/
+results/debug_segments/

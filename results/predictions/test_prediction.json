@@ -1,0 +1,28 @@
+{
+    "image": "demo/samples/test.png",
+    "model": "cnn",
+    "checkpoint": "/home/LiHost/winwin/savesave/All/ChineseCharacterRecognition/checkpoints/cnn_smoke_test_best.pth",
+    "device": "cpu",
+    "predictions": [
+        {
+            "character": "/",
+            "probability": 0.0006216521142050624
+        },
+        {
+            "character": "|",
+            "probability": 0.0005813863826915622
+        },
+        {
+            "character": "∫",
+            "probability": 0.0005764974630437791
+        },
+        {
+            "character": ",",
+            "probability": 0.0005442285910248756
+        },
+        {
+            "character": "6",
+            "probability": 0.0005182358436286449
+        }
+    ]
+}

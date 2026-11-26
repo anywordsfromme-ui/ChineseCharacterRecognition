@@ -1,0 +1,37 @@
+
+Character: 中
+Original size: (56, 37)
+Original mean: 214.53
+standard: mean=234.53, min=63.00, max=255.00
+normalized: mean=227.81, min=0.00, max=255.00
+binary: mean=219.64, min=0.00, max=255.00
+
+Character: 国
+Original size: (81, 64)
+Original mean: 204.88
+standard: mean=224.57, min=51.00, max=255.00
+normalized: mean=216.96, min=1.00, max=255.00
+binary: mean=207.08, min=0.00, max=255.00
+
+Character: 人
+Original size: (60, 53)
+Original mean: 235.68
+standard: mean=241.94, min=77.00, max=255.00
+normalized: mean=236.90, min=8.00, max=255.00
+binary: mean=229.89, min=0.00, max=255.00
+
+Character: 你
+Original size: (70, 79)
+Original mean: 227.01
+standard: mean=235.62, min=73.00, max=255.00
+normalized: mean=228.44, min=5.00, max=255.00
+binary: mean=219.15, min=0.00, max=255.00
+
+Character: 好
+Original size: (67, 76)
+Original mean: 226.33
+standard: mean=235.58, min=55.00, max=255.00
+normalized: mean=230.61, min=5.00, max=255.00
+binary: mean=219.99, min=0.00, max=255.00
+
+Saved to: results/compare

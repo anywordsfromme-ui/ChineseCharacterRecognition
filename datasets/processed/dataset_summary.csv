@@ -1,0 +1,3 @@
+﻿split,files,samples,unique_raw_tags,unique_classes,chinese_classes,other_classes,invalid_tags
+train,240,938679,3926,3926,3755,171,0
+test,60,234228,3926,3926,3755,171,0
