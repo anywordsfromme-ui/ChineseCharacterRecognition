@@ -121,9 +121,13 @@ def detect_orientation(image, requested):
     if requested != "auto":
         return requested
 
-    height, width = image.shape
+    mask = create_binary_mask(image)
+    row_runs = get_runs(np.sum(mask > 0, axis=1), min_size=4)
+    column_runs = get_runs(np.sum(mask > 0, axis=0), min_size=4)
 
-    if height > width:
+    # The layout of the ink is more reliable than the canvas aspect ratio:
+    # vertical text has more occupied row runs, horizontal text more columns.
+    if len(row_runs) > len(column_runs):
         return "vertical"
 
     return "horizontal"
@@ -455,9 +459,24 @@ def segment_horizontal(mask):
         min_size=4,
     )
 
+    merged_lines = []
+    for line_start, line_end in line_runs:
+        occupied_columns = np.where(np.any(mask[line_start:line_end] > 0, axis=0))[0]
+        if not len(occupied_columns):
+            continue
+        current = (line_start, line_end, int(occupied_columns[0]), int(occupied_columns[-1]))
+        if merged_lines:
+            previous = merged_lines[-1]
+            row_gap = current[0] - previous[1] - 1
+            column_gap = max(current[2] - previous[3] - 1, previous[2] - current[3] - 1)
+            if 0 < row_gap <= 10 and 0 < column_gap <= 10:
+                merged_lines[-1] = (previous[0], current[1], min(previous[2], current[2]), max(previous[3], current[3]))
+                continue
+        merged_lines.append(current)
+
     characters = []
 
-    for line_start, line_end in line_runs:
+    for line_start, line_end, _, _ in merged_lines:
 
         line = mask[
             line_start:line_end,
@@ -474,7 +493,25 @@ def segment_horizontal(mask):
             min_size=2,
         )
 
+        # A glyph can contain disconnected diagonal strokes. Merge only
+        # runs whose occupied rows are separated; horizontally adjacent
+        # glyphs share rows and therefore remain independent.
+        merged_runs = []
         for char_start, char_end in char_runs:
+            crop = line[:, char_start:char_end]
+            occupied_rows = np.where(np.any(crop > 0, axis=1))[0]
+            if not len(occupied_rows):
+                continue
+            current = (char_start, char_end, int(occupied_rows[0]), int(occupied_rows[-1]))
+            if merged_runs:
+                previous = merged_runs[-1]
+                row_gap = max(current[2] - previous[3] - 1, previous[2] - current[3] - 1)
+                if row_gap > 0 and row_gap <= 10:
+                    merged_runs[-1] = (previous[0], current[1], min(previous[2], current[2]), max(previous[3], current[3]))
+                    continue
+            merged_runs.append(current)
+
+        for char_start, char_end, _, _ in merged_runs:
 
             crop = line[
                 :,
